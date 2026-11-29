@@ -56,6 +56,27 @@
   .badge.plan { background: #8a8378; }
   article.post h1 { font-size: 1.6rem; margin-bottom: 4px; }
   article.post .date { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  /* 読書進捗バー */
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    z-index: 100;
+  }
+  /* クロスフェード（ページと写真のふわっと表示） */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  main { animation: fadeIn 0.5s ease both; }
+  article.post img, .card img { animation: fadeIn 0.8s ease both; }
+  /* ボタンプレス（押した瞬間に少し沈む） */
+  .card { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .card:active { transform: scale(0.98); }
+  a:active { opacity: 0.6; }
   article.post h2 { font-size: 1.25rem; margin: 28px 0 8px; }
   article.post h3 { font-size: 1.1rem; margin: 22px 0 6px; }
   article.post p { margin: 10px 0; }
@@ -67,6 +88,7 @@
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header>
   <h1><a href="{{ '/' | relative_url }}">旅の記録</a></h1>
   <p>一人旅の記録と、これからの予定（行き先と月だけ公開）</p>
@@ -77,5 +99,17 @@
 <footer>
   旅グッズは <a href="https://room.rakuten.co.jp/room_be7dffa3c7/items">楽天ROOM（Joe）</a> で紹介しています。
 </footer>
+<script>
+  (function () {
+    var bar = document.getElementById('progress');
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }
+    document.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+</script>
 </body>
 </html>
