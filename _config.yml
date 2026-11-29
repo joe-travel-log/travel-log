@@ -1,0 +1,5 @@
+title: 旅の記録
+description: 一人旅の記録と、これからの予定（行き先と月だけ公開）
+baseurl: "/travel-log"
+permalink: /:title/
+markdown: kramdown
